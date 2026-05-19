@@ -19,8 +19,8 @@
 npm install @mac-arco-components/core --registry=http://maven-local.tec-develop.cn/repository/tec-npm/
 
 # 方式 2：配置 .npmrc 后安装（推荐）
-echo "registry=http://maven-local.tec-develop.cn/repository/tec-npm/" > .npmrc
-npm install @mac-arco-components/core
+@mac-arco-components:registry=http://maven-local.tec-develop.cn/repository/tec-npm/
+yarn add @mac-arco-components
 ```
 
 ## Peer Dependencies
