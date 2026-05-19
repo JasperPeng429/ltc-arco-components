@@ -1,0 +1,63 @@
+{
+  "name": "@mac-arco-components/core",
+  "version": "0.0.1",
+  "description": "基于 Arco Design 的通用组件库",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.mjs",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.mjs",
+      "require": "./dist/index.cjs",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "prepublishOnly": "npm run build",
+    "release:patch": "npm version patch && git push origin master --tags && npm publish",
+    "release:minor": "npm version minor && git push origin master --tags && npm publish",
+    "release:major": "npm version major && git push origin master --tags && npm publish",
+    "release:beta": "npm version prerelease --preid=beta && git push origin master --tags && npm publish --tag beta"
+  },
+  "peerDependencies": {
+    "react": "^17.0.0 || ^18.0.0",
+    "react-dom": "^17.0.0 || ^18.0.0",
+    "@arco-design/web-react": "^2.0.0"
+  },
+  "dependencies": {
+    "ahooks": "^3.8.0",
+    "lodash": "^4.17.21"
+  },
+  "devDependencies": {
+    "@types/react": "^17.0.0",
+    "@types/react-dom": "^17.0.0",
+    "@types/lodash": "^4.14.0",
+    "typescript": "^4.5.0",
+    "vite": "^4.4.0",
+    "vite-plugin-dts": "^3.0.0",
+    "@vitejs/plugin-react": "^4.0.0"
+  },
+  "keywords": [
+    "react",
+    "arco-design",
+    "components",
+    "select",
+    "remote-select"
+  ],
+  "author": "",
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "http://maven-local.tec-develop.cn/repository/tecdo-npm-snapshot/",
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://git.your-company.com/frontend/mac-arco-components.git"
+  }
+}
