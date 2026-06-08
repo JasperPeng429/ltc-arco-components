@@ -495,7 +495,7 @@ const De = J, Ie = (e) => e.defaultPosition ? {
             },
             onMouseEnter: () => k(!0),
             onMouseLeave: () => k(!1),
-            children: l || /* @__PURE__ */ M("span", { style: ue, children: /* @__PURE__ */ M(De, {}) })
+            children: /* @__PURE__ */ M("div", { style: ue, children: l || /* @__PURE__ */ M(De, {}) })
           }
         ) })
       ]

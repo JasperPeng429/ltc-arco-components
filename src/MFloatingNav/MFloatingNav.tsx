@@ -243,7 +243,9 @@ const MFloatingNavInner: React.FC<MFloatingNavProps> = (props) => {
           onMouseEnter={() => setIsHoveringMain(true)}
           onMouseLeave={() => setIsHoveringMain(false)}
         >
-          {icon || <span style={mainIconStyle}><IconApps /></span>}
+          <div style={mainIconStyle}>
+            {icon || <IconApps />}
+          </div>
         </div>
       </Tooltip>
     </div>
