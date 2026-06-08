@@ -1,4 +1,5 @@
-import React, { useState, useRef, useEffect, useMemo, CSSProperties } from 'react';
+import React, { useState, useRef, useEffect, useMemo } from 'react';
+import styled, { css } from 'styled-components';
 import { Tooltip } from '@arco-design/web-react';
 import { IconApps } from '@arco-design/web-react/icon';
 import type { MFloatingNavProps, NavItem } from './interface.d';
@@ -9,6 +10,105 @@ const getIsMobile = () => {
   if (typeof navigator === 'undefined') return false;
   return /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent);
 };
+
+// ========== Styled Components ==========
+
+const Container = styled.div<{ $isDragging: boolean }>`
+  position: fixed;
+  z-index: 99999;
+  touch-action: none;
+  transition: ${({ $isDragging }) =>
+    $isDragging ? 'none' : 'left 0.3s ease, top 0.3s ease'};
+  cursor: ${({ $isDragging }) => ($isDragging ? 'grabbing' : 'default')};
+`;
+
+const MainButton = styled.div<{
+  $size: number;
+  $expanded: boolean;
+  $docked: boolean;
+}>`
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #165dff, #0fc6c2);
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(22, 93, 255, 0.4);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 0.3s ease, opacity 0.3s ease;
+  user-select: none;
+  cursor: pointer;
+  width: ${({ $size }) => $size}px;
+  height: ${({ $size }) => $size}px;
+  opacity: ${({ $docked }) => ($docked ? 0.6 : 1)};
+  transform: ${({ $expanded }) => ($expanded ? 'rotate(45deg)' : 'none')};
+
+  &:hover {
+    box-shadow: 0 6px 16px rgba(22, 93, 255, 0.5);
+    ${({ $expanded }) =>
+      !$expanded &&
+      css`
+        transform: scale(1.05);
+      `}
+  }
+`;
+
+const MainIcon = styled.div`
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+`;
+
+const SatelliteButton = styled.div<{
+  $size: number;
+  $expanded: boolean;
+  $offsetX: number;
+  $offsetY: number;
+  $delay: number;
+  $logo?: string;
+}>`
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: ${({ $size }) => $size}px;
+  height: ${({ $size }) => $size}px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease, box-shadow 0.3s ease;
+  pointer-events: ${({ $expanded }) => ($expanded ? 'auto' : 'none')};
+  user-select: none;
+  cursor: pointer;
+  background-image: ${({ $logo }) => ($logo ? `url(${$logo})` : 'none')};
+  background-size: 104% 104%;
+  background-position: center;
+  transform: ${({ $expanded, $offsetX, $offsetY }) =>
+    $expanded
+      ? `translate(calc(-50% + ${$offsetX}px), calc(-50% + ${$offsetY}px))`
+      : 'translate(-50%, -50%)'};
+  transition-delay: ${({ $expanded, $delay }) =>
+    $expanded ? `${$delay}ms` : '0ms'};
+  opacity: ${({ $expanded }) => ($expanded ? 1 : 0)};
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+`;
+
+const LogoPlaceholder = styled.span`
+  font-size: 14px;
+  font-weight: 600;
+  color: #165dff;
+  line-height: 1;
+`;
+
+// ========== Component ==========
 
 const MFloatingNavInner: React.FC<MFloatingNavProps> = (props) => {
   const {
@@ -30,7 +130,6 @@ const MFloatingNavInner: React.FC<MFloatingNavProps> = (props) => {
   } = props;
 
   const [expanded, setExpanded] = useState(false);
-  const [isHoveringMain, setIsHoveringMain] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const justDraggedRef = useRef(false);
   const wasDockedRef = useRef(false);
@@ -126,129 +225,54 @@ const MFloatingNavInner: React.FC<MFloatingNavProps> = (props) => {
     });
   }, [position.x, position.y, items.length, satelliteSpread, orbitRadius, mainButtonSize]);
 
-  // 容器样式
-  const finalContainerStyle: CSSProperties = {
-    position: 'fixed',
-    zIndex: 99999,
-    touchAction: 'none',
-    transition: isDragging ? 'none' : 'left 0.3s ease, top 0.3s ease',
-    cursor: isDragging ? 'grabbing' : undefined,
-    ...containerStyle,
-    ...style,
-  };
-
-  // 主按钮样式
-  const mainButtonBaseStyle: CSSProperties = {
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    borderRadius: '50%',
-    background: 'linear-gradient(135deg, #165dff, #0fc6c2)',
-    color: '#fff',
-    boxShadow: isHoveringMain
-      ? '0 6px 16px rgba(22, 93, 255, 0.5)'
-      : '0 4px 12px rgba(22, 93, 255, 0.4)',
-    transition: 'transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease',
-    userSelect: 'none',
-    cursor: 'pointer',
-    transform: expanded
-      ? 'rotate(45deg)'
-      : isHoveringMain
-      ? 'scale(1.05)'
-      : undefined,
-    opacity: position.docked ? 0.6 : 1,
-    width: mainButtonSize,
-    height: mainButtonSize,
-    ...buttonStyle,
-  };
-
-  const mainIconStyle: CSSProperties = {
-    fontSize: 28,
-  };
-
   return (
-    <div
+    <Container
       ref={containerRef}
-      style={finalContainerStyle}
-      onMouseEnter={() => position.docked && setIsHoveringMain(true)}
-      onMouseLeave={() => setIsHoveringMain(false)}
+      $isDragging={isDragging}
+      style={{ ...containerStyle, ...style }}
     >
       {/* 子按钮 */}
       {items.map((item, index) => {
         const pos = satellitePositions[index];
         const itemSize = item.size || 52;
 
-        const satelliteStyle: CSSProperties = {
-          position: 'absolute',
-          left: '50%',
-          top: '50%',
-          width: itemSize,
-          height: itemSize,
-          display: 'flex',
-          flexDirection: 'column',
-          alignItems: 'center',
-          justifyContent: 'center',
-          borderRadius: '50%',
-          background: '#fff',
-          boxShadow: '0 2px 8px rgba(0, 0, 0, 0.15)',
-          transition: 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease',
-          pointerEvents: expanded ? 'auto' : 'none',
-          userSelect: 'none',
-          cursor: 'pointer',
-          backgroundImage: item.logo ? `url(${item.logo})` : undefined,
-          backgroundSize: '104% 104%',
-          backgroundPosition: 'center',
-          transform: expanded
-            ? `translate(calc(-50% + ${pos.x}px), calc(-50% + ${pos.y}px))`
-            : 'translate(-50%, -50%)',
-          transitionDelay: expanded ? `${index * 50}ms` : '0ms',
-          opacity: expanded ? 1 : 0,
-        };
-
-        const logoPlaceholderStyle: CSSProperties = {
-          fontSize: 14,
-          fontWeight: 600,
-          color: '#165dff',
-          lineHeight: 1,
-        };
-
         return (
-          <div
+          <SatelliteButton
             key={item.key}
-            style={satelliteStyle}
+            $size={itemSize}
+            $expanded={expanded}
+            $offsetX={pos.x}
+            $offsetY={pos.y}
+            $delay={index * 50}
+            $logo={item.logo}
             onClick={() => handleNavClick(item)}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.2)';
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLElement).style.boxShadow = '0 2px 8px rgba(0, 0, 0, 0.15)';
-            }}
           >
             {!item.logo && (
-              <span style={logoPlaceholderStyle}>{item.name[0]}</span>
+              <LogoPlaceholder>{item.name[0]}</LogoPlaceholder>
             )}
-          </div>
+          </SatelliteButton>
         );
       })}
 
       {/* 主按钮 */}
       <Tooltip content={tooltipContent} position="top" disabled={isDragging}>
-        <div
-          style={mainButtonBaseStyle}
+        <MainButton
+          $size={mainButtonSize}
+          $expanded={expanded}
+          $docked={!!position.docked}
+          style={buttonStyle}
           onPointerDown={draggable ? handlers.onPointerDown : undefined}
           onClick={(e) => {
             e.stopPropagation();
             handleMainClick();
           }}
-          onMouseEnter={() => setIsHoveringMain(true)}
-          onMouseLeave={() => setIsHoveringMain(false)}
         >
-          <div style={mainIconStyle}>
+          <MainIcon>
             {icon || <IconApps />}
-          </div>
-        </div>
+          </MainIcon>
+        </MainButton>
       </Tooltip>
-    </div>
+    </Container>
   );
 };
 
