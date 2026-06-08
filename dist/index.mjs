@@ -1,166 +1,166 @@
-import { jsx as O, jsxs as pe } from "react/jsx-runtime";
-import { Select as he, Tooltip as ge } from "@arco-design/web-react";
-import { useMemoizedFn as B, useRequest as me } from "ahooks";
-import { isNil as G, isArray as Z, debounce as ye } from "lodash";
-import I, { memo as re, useMemo as H, useState as V, useRef as z, useCallback as Y, createContext as be, useContext as ve, useEffect as W } from "react";
-const Q = { value: "value", label: "label" }, we = ({
+import { jsx as M, jsxs as he } from "react/jsx-runtime";
+import { Select as ge, Tooltip as be } from "@arco-design/web-react";
+import { useMemoizedFn as T, useRequest as ye } from "ahooks";
+import { isNil as N, isArray as ee, debounce as me } from "lodash";
+import E, { memo as ae, useMemo as V, useState as X, useRef as z, useCallback as B, createContext as ve, useContext as we, useEffect as $ } from "react";
+const te = { value: "value", label: "label" }, Se = ({
   options: e = [],
   fieldNames: t,
   value: n,
   onChange: o,
   ...a
 }) => {
-  const d = (t == null ? void 0 : t.value) ?? Q.value, i = (t == null ? void 0 : t.label) ?? Q.label, c = H(() => t ? e.map((p) => ({
-    value: p[d],
+  const f = (t == null ? void 0 : t.value) ?? te.value, i = (t == null ? void 0 : t.label) ?? te.label, l = V(() => t ? e.map((p) => ({
+    value: p[f],
     label: p[i],
     extra: p
-  })) : e, [e, d, i, t]), P = H(() => G(n) || !t ? n : a.labelInValue ? Z(n) ? n.map((p) => ({
-    value: p[d],
+  })) : e, [e, f, i, t]), x = V(() => N(n) || !t ? n : a.labelInValue ? ee(n) ? n.map((p) => ({
+    value: p[f],
     label: p[i]
-  })) : { value: n[d], label: n[i] } : n, [n, t, d, i, a.labelInValue, a.mode]), m = B((p, h) => {
+  })) : { value: n[f], label: n[i] } : n, [n, t, f, i, a.labelInValue, a.mode]), y = T((p, h) => {
     if (!o)
       return;
     if (!t) {
       o(p);
       return;
     }
-    const l = a.mode === "multiple" || a.mode === "tags", r = Z(h) && h.every((s) => G(s));
+    const c = a.mode === "multiple" || a.mode === "tags", r = ee(h) && h.every((s) => N(s));
     if (a.labelInValue)
       if (r) {
-        const s = l ? p.map((f) => ({
-          [d]: f.value,
-          [i]: f.label
-        })) : { [d]: p.value, [i]: p.label };
+        const s = c ? p.map((u) => ({
+          [f]: u.value,
+          [i]: u.label
+        })) : { [f]: p.value, [i]: p.label };
         o(s);
       } else {
-        const s = l ? h == null ? void 0 : h.map((f) => ({
-          [d]: f.value,
-          [i]: f.label
-        })) : { [d]: h == null ? void 0 : h.value, [i]: h == null ? void 0 : h.label };
+        const s = c ? h == null ? void 0 : h.map((u) => ({
+          [f]: u.value,
+          [i]: u.label
+        })) : { [f]: h == null ? void 0 : h.value, [i]: h == null ? void 0 : h.label };
         o(s);
       }
     else
       o(p);
   });
-  return /* @__PURE__ */ O(
-    he,
+  return /* @__PURE__ */ M(
+    ge,
     {
-      options: c,
+      options: l,
       ...a,
-      value: P,
-      onChange: m
+      value: x,
+      onChange: y
     }
   );
-}, ke = re(we), ee = 50, Pe = ({
+}, xe = ae(Se), ne = 50, ke = ({
   request: e,
   remoteSearch: t = !0,
   pagination: n = !1,
   cacheKey: o,
   debounceWait: a = 500,
-  fieldNames: d,
+  fieldNames: f,
   renderLabel: i,
-  ...c
+  ...l
 }) => {
-  const P = typeof n == "object" ? n.pageSize ?? ee : ee, m = typeof n == "object" ? n.initialPage ?? 1 : 1, [p, h] = V([]), l = z(m), r = z(""), s = z(!0), f = (u, y) => {
-    var w;
-    return (w = y.props.children) == null ? void 0 : w.toLowerCase().includes(u.toLowerCase());
-  }, b = t ? !1 : c.filterOption ?? f, S = B(async (u, y) => e({ keyword: u, page: y, pageSize: P })), {
-    data: v = [],
-    loading: x,
-    run: k
-  } = me(S, {
+  const x = typeof n == "object" ? n.pageSize ?? ne : ne, y = typeof n == "object" ? n.initialPage ?? 1 : 1, [p, h] = X([]), c = z(y), r = z(""), s = z(!0), u = (d, m) => {
+    var v;
+    return (v = m.props.children) == null ? void 0 : v.toLowerCase().includes(d.toLowerCase());
+  }, g = t ? !1 : l.filterOption ?? u, w = T(async (d, m) => e({ keyword: d, page: m, pageSize: x })), {
+    data: O = [],
+    loading: k,
+    run: S
+  } = ye(w, {
     manual: !0,
     cacheKey: o,
-    onSuccess: (u, [, y]) => {
-      n && (h(y === m ? u : (w) => [...w, ...u]), s.current = u.length >= P);
+    onSuccess: (d, [, m]) => {
+      n && (h(m === y ? d : (v) => [...v, ...d]), s.current = d.length >= x);
     }
-  }), C = H(() => {
-    const u = n ? p : v || [], y = (d == null ? void 0 : d.label) ?? "label";
-    return i ? u.map((w) => ({
-      ...w,
-      [y]: i(w)
-    })) : u;
-  }, [p, v]), j = Y(
-    ye((u) => {
-      k(u, m);
+  }), C = V(() => {
+    const d = n ? p : O || [], m = (f == null ? void 0 : f.label) ?? "label";
+    return i ? d.map((v) => ({
+      ...v,
+      [m]: i(v)
+    })) : d;
+  }, [p, O]), j = B(
+    me((d) => {
+      S(d, y);
     }, a),
-    [k, a]
-  ), M = B((u) => {
-    var y;
-    u ? C.length === 0 && (l.current = m, k("", m)) : t && r.current && (r.current = "", l.current = m, k("", m)), (y = c.onVisibleChange) == null || y.call(c, u);
-  }), A = B((u) => {
-    r.current = u, l.current = m, n && h([]), j(u);
-  }), F = B((u) => {
-    var L;
-    if (!n || !s.current || x)
+    [S, a]
+  ), P = T((d) => {
+    var m;
+    d ? C.length === 0 && (c.current = y, S("", y)) : t && r.current && (r.current = "", c.current = y, S("", y)), (m = l.onVisibleChange) == null || m.call(l, d);
+  }), R = T((d) => {
+    r.current = d, c.current = y, n && h([]), j(d);
+  }), F = T((d) => {
+    var A;
+    if (!n || !s.current || k)
       return;
-    const { scrollTop: y, scrollHeight: w, clientHeight: K } = u;
-    w - y - K < 50 && (l.current += 1, k(r.current, l.current)), (L = c.onPopupScroll) == null || L.call(c, u);
+    const { scrollTop: m, scrollHeight: v, clientHeight: W } = d;
+    v - m - W < 50 && (c.current += 1, S(r.current, c.current)), (A = l.onPopupScroll) == null || A.call(l, d);
   });
-  return /* @__PURE__ */ O(
-    ke,
+  return /* @__PURE__ */ M(
+    xe,
     {
-      loading: x,
+      loading: k,
       showSearch: {
         retainInputValue: !1,
         retainInputValueWhileSelect: !t
       },
-      ...c,
-      fieldNames: d,
+      ...l,
+      fieldNames: f,
       options: C,
-      filterOption: b,
-      onVisibleChange: M,
-      onSearch: t ? A : c.onSearch,
-      onPopupScroll: n ? F : c.onPopupScroll
+      filterOption: g,
+      onVisibleChange: P,
+      onSearch: t ? R : l.onSearch,
+      onPopupScroll: n ? F : l.onPopupScroll
     }
   );
-}, Ne = re(Pe);
-function $() {
-  return $ = Object.assign ? Object.assign.bind() : function(e) {
+}, Be = ae(ke);
+function U() {
+  return U = Object.assign ? Object.assign.bind() : function(e) {
     for (var t = 1; t < arguments.length; t++) {
       var n = arguments[t];
       for (var o in n)
         ({}).hasOwnProperty.call(n, o) && (e[o] = n[o]);
     }
     return e;
-  }, $.apply(null, arguments);
+  }, U.apply(null, arguments);
 }
-function R(e) {
+function H(e) {
   "@babel/helpers - typeof";
-  return R = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(t) {
+  return H = typeof Symbol == "function" && typeof Symbol.iterator == "symbol" ? function(t) {
     return typeof t;
   } : function(t) {
     return t && typeof Symbol == "function" && t.constructor === Symbol && t !== Symbol.prototype ? "symbol" : typeof t;
-  }, R(e);
+  }, H(e);
 }
-function Se(e, t) {
-  if (R(e) != "object" || !e)
+function Pe(e, t) {
+  if (H(e) != "object" || !e)
     return e;
   var n = e[Symbol.toPrimitive];
   if (n !== void 0) {
     var o = n.call(e, t || "default");
-    if (R(o) != "object")
+    if (H(o) != "object")
       return o;
     throw new TypeError("@@toPrimitive must return a primitive value.");
   }
   return (t === "string" ? String : Number)(e);
 }
-function xe(e) {
-  var t = Se(e, "string");
-  return R(t) == "symbol" ? t : t + "";
+function Me(e) {
+  var t = Pe(e, "string");
+  return H(t) == "symbol" ? t : t + "";
 }
-function _e(e, t, n) {
-  return (t = xe(t)) in e ? Object.defineProperty(e, t, {
+function Oe(e, t, n) {
+  return (t = Me(t)) in e ? Object.defineProperty(e, t, {
     value: n,
     enumerable: !0,
     configurable: !0,
     writable: !0
   }) : e[t] = n, e;
 }
-var Me = be({
+var ze = ve({
   prefixCls: "arco"
 });
-function te(e, t) {
+function oe(e, t) {
   var n = Object.keys(e);
   if (Object.getOwnPropertySymbols) {
     var o = Object.getOwnPropertySymbols(e);
@@ -170,50 +170,50 @@ function te(e, t) {
   }
   return n;
 }
-function ne(e) {
+function re(e) {
   for (var t = 1; t < arguments.length; t++) {
     var n = arguments[t] != null ? arguments[t] : {};
-    t % 2 ? te(Object(n), !0).forEach(function(o) {
-      _e(e, o, n[o]);
-    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : te(Object(n)).forEach(function(o) {
+    t % 2 ? oe(Object(n), !0).forEach(function(o) {
+      Oe(e, o, n[o]);
+    }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(n)) : oe(Object(n)).forEach(function(o) {
       Object.defineProperty(e, o, Object.getOwnPropertyDescriptor(n, o));
     });
   }
   return e;
 }
-function Oe(e, t) {
-  var n = ve(Me), o = n.prefixCls, a = o === void 0 ? "arco" : o, d = e.spin, i = e.className, c = ne(ne({
+function Ce(e, t) {
+  var n = we(ze), o = n.prefixCls, a = o === void 0 ? "arco" : o, f = e.spin, i = e.className, l = re(re({
     "aria-hidden": !0,
     focusable: !1,
     ref: t
   }, e), {}, {
     className: "".concat(i ? i + " " : "").concat(a, "-icon ").concat(a, "-icon-apps")
   });
-  return d && (c.className = "".concat(c.className, " ").concat(a, "-icon-loading")), delete c.spin, delete c.isIcon, /* @__PURE__ */ I.createElement("svg", $({
+  return f && (l.className = "".concat(l.className, " ").concat(a, "-icon-loading")), delete l.spin, delete l.isIcon, /* @__PURE__ */ E.createElement("svg", U({
     fill: "none",
     stroke: "currentColor",
     strokeWidth: "4",
     viewBox: "0 0 48 48"
-  }, c), /* @__PURE__ */ I.createElement("path", {
+  }, l), /* @__PURE__ */ E.createElement("path", {
     strokeLinejoin: "round",
     d: "M7 7H20V20H7z"
-  }), /* @__PURE__ */ I.createElement("path", {
+  }), /* @__PURE__ */ E.createElement("path", {
     strokeLinejoin: "round",
     d: "M28 7H41V20H28z"
-  }), /* @__PURE__ */ I.createElement("path", {
+  }), /* @__PURE__ */ E.createElement("path", {
     strokeLinejoin: "round",
     d: "M7 28H20V41H7z"
-  }), /* @__PURE__ */ I.createElement("path", {
+  }), /* @__PURE__ */ E.createElement("path", {
     strokeLinejoin: "round",
     d: "M28 28H41V41H28z"
   }));
 }
-var q = /* @__PURE__ */ I.forwardRef(Oe);
-q.defaultProps = {
+var J = /* @__PURE__ */ E.forwardRef(Ce);
+J.defaultProps = {
   isIcon: !0
 };
-q.displayName = "IconApps";
-const ze = q, Ce = (e) => e.defaultPosition ? {
+J.displayName = "IconApps";
+const De = J, Ie = (e) => e.defaultPosition ? {
   x: e.defaultPosition.x,
   y: e.defaultPosition.y,
   docked: null
@@ -221,95 +221,95 @@ const ze = q, Ce = (e) => e.defaultPosition ? {
   x: window.innerWidth - e.mainButtonSize - 32,
   y: window.innerHeight - e.mainButtonSize - 32,
   docked: null
-}, De = (e) => {
+}, Ee = (e) => {
   try {
     const t = localStorage.getItem(e.storageKey);
     if (t) {
       const n = JSON.parse(t);
-      return U(n, e);
+      return q(n, e);
     }
   } catch (t) {
     console.warn("Failed to load floating nav position:", t);
   }
-  return Ce(e);
-}, T = (e, t) => {
+  return Ie(e);
+}, _ = (e, t) => {
   try {
     localStorage.setItem(t, JSON.stringify(e));
   } catch (n) {
     console.warn("Failed to save floating nav position:", n);
   }
-}, U = (e, t) => {
+}, q = (e, t) => {
   const n = window.innerWidth - t.mainButtonSize, o = window.innerHeight - t.mainButtonSize;
   return {
     ...e,
     x: Math.max(0, Math.min(e.x, n)),
     y: Math.max(0, Math.min(e.y, o))
   };
-}, oe = (e, t) => {
+}, se = (e, t) => {
   const n = window.innerWidth;
   return e < t.dockThreshold ? "left" : e > n - t.mainButtonSize - t.dockThreshold ? "right" : null;
-}, Ee = (e, t) => {
-  const { onDragStart: n } = t || {}, [o, a] = V(
-    () => De(e)
-  ), [d, i] = V(!1), c = z({
+}, je = (e, t) => {
+  const { onDragStart: n } = t || {}, [o, a] = X(
+    () => Ee(e)
+  ), [f, i] = X(!1), l = z({
     isDragging: !1,
     startX: 0,
     startY: 0,
     offsetX: 0,
     offsetY: 0,
     hasMoved: !1
-  }), P = Y(
-    (l) => {
+  }), x = B(
+    (c) => {
       if (!e.enabled)
         return;
-      const r = l.currentTarget.getBoundingClientRect();
-      c.current = {
+      const r = c.currentTarget.getBoundingClientRect();
+      l.current = {
         isDragging: !0,
-        startX: l.clientX,
-        startY: l.clientY,
-        offsetX: l.clientX - r.left,
-        offsetY: l.clientY - r.top,
+        startX: c.clientX,
+        startY: c.clientY,
+        offsetX: c.clientX - r.left,
+        offsetY: c.clientY - r.top,
         hasMoved: !1
       };
     },
     [e.enabled]
   );
-  W(() => {
+  $(() => {
     if (!e.enabled)
       return;
-    const l = (s) => {
-      const f = c.current;
-      if (!f.isDragging)
+    const c = (s) => {
+      const u = l.current;
+      if (!u.isDragging)
         return;
-      const b = Math.abs(s.clientX - f.startX), S = Math.abs(s.clientY - f.startY);
-      if (!f.hasMoved && (b > e.dragThreshold || S > e.dragThreshold) && (f.hasMoved = !0, i(!0), n == null || n()), f.hasMoved) {
-        const v = s.clientX - f.offsetX, x = s.clientY - f.offsetY, k = U({ x: v, y: x, docked: null }, e);
-        a(k);
+      const g = Math.abs(s.clientX - u.startX), w = Math.abs(s.clientY - u.startY);
+      if (!u.hasMoved && (g > e.dragThreshold || w > e.dragThreshold) && (u.hasMoved = !0, i(!0), n == null || n()), u.hasMoved) {
+        const O = s.clientX - u.offsetX, k = s.clientY - u.offsetY, S = q({ x: O, y: k, docked: null }, e);
+        a(S);
       }
     }, r = () => {
-      const s = c.current;
+      const s = l.current;
       if (!s.isDragging)
         return;
-      const f = s.hasMoved;
-      if (s.isDragging = !1, s.hasMoved = !1, f) {
-        const b = oe(o.x, e), S = { ...o, docked: b };
-        a(S), T(S, e.storageKey);
+      const u = s.hasMoved;
+      if (s.isDragging = !1, s.hasMoved = !1, u) {
+        const g = se(o.x, e), w = { ...o, docked: g };
+        a(w), _(w, e.storageKey);
       }
       i(!1);
     };
-    return document.addEventListener("pointermove", l), document.addEventListener("pointerup", r), () => {
-      document.removeEventListener("pointermove", l), document.removeEventListener("pointerup", r);
+    return document.addEventListener("pointermove", c), document.addEventListener("pointerup", r), () => {
+      document.removeEventListener("pointermove", c), document.removeEventListener("pointerup", r);
     };
-  }, [o, n, e]), W(() => {
-    const l = () => {
+  }, [o, n, e]), $(() => {
+    const c = () => {
       a((r) => {
-        const s = U(r, e), f = r.docked ? oe(s.x, e) : null, b = { ...s, docked: f };
-        return b.x !== r.x || b.y !== r.y || b.docked !== r.docked ? (T(b, e.storageKey), b) : r;
+        const s = q(r, e), u = r.docked ? se(s.x, e) : null, g = { ...s, docked: u };
+        return g.x !== r.x || g.y !== r.y || g.docked !== r.docked ? (_(g, e.storageKey), g) : r;
       });
     };
-    return window.addEventListener("resize", l), () => window.removeEventListener("resize", l);
+    return window.addEventListener("resize", c), () => window.removeEventListener("resize", c);
   }, [e]);
-  const m = Y(() => {
+  const y = B(() => {
     if (!o.docked)
       return;
     const r = {
@@ -317,14 +317,14 @@ const ze = q, Ce = (e) => e.defaultPosition ? {
       y: o.y,
       docked: null
     };
-    a(r), T(r, e.storageKey);
-  }, [o, e]), p = Y(() => {
-    const l = window.innerWidth, r = o.x < l / 2, s = {
+    a(r), _(r, e.storageKey);
+  }, [o, e]), p = B(() => {
+    const c = window.innerWidth, r = o.x < c / 2, s = {
       x: o.x,
       y: o.y,
       docked: r ? "left" : "right"
     };
-    a(s), T(s, e.storageKey);
+    a(s), _(s, e.storageKey);
   }, [o, e.storageKey]), h = {
     left: o.docked === "left" ? -e.mainButtonSize / 2 : o.x,
     top: o.y,
@@ -334,148 +334,179 @@ const ze = q, Ce = (e) => e.defaultPosition ? {
   };
   return {
     position: o,
-    isDragging: d,
+    isDragging: f,
     containerStyle: h,
     handlers: {
-      onPointerDown: P
+      onPointerDown: x
     },
-    undock: m,
+    undock: y,
     reDock: p
   };
-}, Ie = "_container_1sfsz_1", je = "_dragging_1sfsz_7", Be = "_docked_1sfsz_11", Re = "_mainButton_1sfsz_14", Ae = "_mainButtonActive_1sfsz_36", Le = "_mainIcon_1sfsz_39", Xe = "_satellite_1sfsz_42", Te = "_satelliteExpanded_1sfsz_61", Ye = "_logoPlaceholder_1sfsz_64", _ = {
-  container: Ie,
-  dragging: je,
-  docked: Be,
-  mainButton: Re,
-  mainButtonActive: Ae,
-  mainIcon: Le,
-  satellite: Xe,
-  satelliteExpanded: Te,
-  logoPlaceholder: Ye
-}, He = () => typeof navigator > "u" ? !1 : /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent), Ve = (e) => {
+}, Re = () => typeof navigator > "u" ? !1 : /iPhone|iPad|Android|Mobile/i.test(navigator.userAgent), Le = (e) => {
   const {
     items: t,
     storageKey: n = "floating_nav_position",
     defaultPosition: o,
     draggable: a = !0,
-    orbitRadius: d = 80,
+    orbitRadius: f = 80,
     mainButtonSize: i = 64,
-    icon: c,
-    satelliteSpread: P = 60,
-    dockThreshold: m = 40,
+    icon: l,
+    satelliteSpread: x = 60,
+    dockThreshold: y = 40,
     dockOffset: p = 20,
     dragThreshold: h = 5,
-    tooltipContent: l = "快捷切换应用",
-    buttonClassName: r,
-    buttonStyle: s,
-    className: f,
-    style: b,
-    onItemClick: S
-  } = e, [v, x] = V(!1), k = z(null), C = z(!1), j = z(!1), { position: M, isDragging: A, containerStyle: F, handlers: u, undock: y, reDock: w } = Ee(
+    tooltipContent: c = "快捷切换应用",
+    buttonStyle: r,
+    style: s,
+    onItemClick: u
+  } = e, [g, w] = X(!1), [O, k] = X(!1), S = z(null), C = z(!1), j = z(!1), { position: P, isDragging: R, containerStyle: F, handlers: d, undock: m, reDock: v } = je(
     {
       enabled: a,
       storageKey: n,
       mainButtonSize: i,
-      dockThreshold: m,
+      dockThreshold: y,
       dockOffset: p,
       dragThreshold: h,
       defaultPosition: o
     },
     {
       onDragStart: () => {
-        x(!1), C.current = !0;
+        w(!1), C.current = !0;
       }
     }
   );
-  W(() => {
-    if (!v)
+  $(() => {
+    if (!g)
       return;
-    const g = (E) => {
-      k.current && !k.current.contains(E.target) && (x(!1), j.current && (w(), j.current = !1));
+    const b = (I) => {
+      S.current && !S.current.contains(I.target) && (w(!1), j.current && (v(), j.current = !1));
     }, D = setTimeout(() => {
-      document.addEventListener("click", g);
+      document.addEventListener("click", b);
     }, 0);
     return () => {
-      clearTimeout(D), document.removeEventListener("click", g);
+      clearTimeout(D), document.removeEventListener("click", b);
     };
-  }, [v, w]);
-  const K = () => {
+  }, [g, v]);
+  const W = () => {
     if (C.current) {
       C.current = !1;
       return;
     }
-    M.docked ? (y(), j.current = !0, x(!0)) : x((g) => !g);
-  }, L = (g) => {
-    S ? S(g) : window.open(g.url, "_blank");
-  }, se = H(() => {
-    const g = M.x + i / 2, D = M.y + i / 2, E = window.innerWidth / 2, X = window.innerHeight / 2, le = Math.atan2(
-      X - D,
-      E - g
+    P.docked ? (m(), j.current = !0, w(!0)) : w((b) => !b);
+  }, A = (b) => {
+    u ? u(b) : window.open(b.url, "_blank");
+  }, ie = V(() => {
+    const b = P.x + i / 2, D = P.y + i / 2, I = window.innerWidth / 2, Y = window.innerHeight / 2, K = Math.atan2(
+      Y - D,
+      I - b
     );
-    return t.map((Fe, ce) => {
-      const ue = t.length, J = P * Math.PI / 180, N = le - J / 2 + J / (ue - 1) * ce, de = d * Math.cos(N), fe = d * Math.sin(N);
-      return { x: de, y: fe };
+    return t.map((G, L) => {
+      const de = t.length, Z = x * Math.PI / 180, Q = K - Z / 2 + Z / (de - 1) * L, fe = f * Math.cos(Q), pe = f * Math.sin(Q);
+      return { x: fe, y: pe };
     });
-  }, [M.x, M.y, t.length, P, d, i]), ae = [
-    _.container,
-    A && _.dragging,
-    M.docked && _.docked,
-    f
-  ].filter(Boolean).join(" "), ie = [
-    _.mainButton,
-    v && _.mainButtonActive,
-    r
-  ].filter(Boolean).join(" ");
-  return /* @__PURE__ */ pe(
+  }, [P.x, P.y, t.length, x, f, i]), ce = {
+    position: "fixed",
+    zIndex: 99999,
+    touchAction: "none",
+    transition: R ? "none" : "left 0.3s ease, top 0.3s ease",
+    cursor: R ? "grabbing" : void 0,
+    ...F,
+    ...s
+  }, le = {
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: "50%",
+    background: "linear-gradient(135deg, #165dff, #0fc6c2)",
+    color: "#fff",
+    boxShadow: O ? "0 6px 16px rgba(22, 93, 255, 0.5)" : "0 4px 12px rgba(22, 93, 255, 0.4)",
+    transition: "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease",
+    userSelect: "none",
+    cursor: "pointer",
+    transform: g ? "rotate(45deg)" : O ? "scale(1.05)" : void 0,
+    opacity: P.docked ? 0.6 : 1,
+    width: i,
+    height: i,
+    ...r
+  }, ue = {
+    fontSize: 28
+  };
+  return /* @__PURE__ */ he(
     "div",
     {
-      className: ae,
-      ref: k,
-      style: { ...F, ...b },
+      ref: S,
+      style: ce,
+      onMouseEnter: () => P.docked && k(!0),
+      onMouseLeave: () => k(!1),
       children: [
-        t.map((g, D) => {
-          const E = se[D], X = g.size || 52;
-          return /* @__PURE__ */ O(
+        t.map((b, D) => {
+          const I = ie[D], Y = b.size || 52, K = {
+            position: "absolute",
+            left: "50%",
+            top: "50%",
+            width: Y,
+            height: Y,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: "50%",
+            background: "#fff",
+            boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+            transition: "transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease, box-shadow 0.3s ease",
+            pointerEvents: g ? "auto" : "none",
+            userSelect: "none",
+            cursor: "pointer",
+            backgroundImage: b.logo ? `url(${b.logo})` : void 0,
+            backgroundSize: "104% 104%",
+            backgroundPosition: "center",
+            transform: g ? `translate(calc(-50% + ${I.x}px), calc(-50% + ${I.y}px))` : "translate(-50%, -50%)",
+            transitionDelay: g ? `${D * 50}ms` : "0ms",
+            opacity: g ? 1 : 0
+          }, G = {
+            fontSize: 14,
+            fontWeight: 600,
+            color: "#165dff",
+            lineHeight: 1
+          };
+          return /* @__PURE__ */ M(
             "div",
             {
-              className: `${_.satellite} ${v ? _.satelliteExpanded : ""}`,
-              style: {
-                width: X,
-                height: X,
-                backgroundImage: g.logo ? `url(${g.logo})` : void 0,
-                backgroundSize: "104% 104%",
-                backgroundPosition: "center",
-                transform: v ? `translate(calc(-50% + ${E.x}px), calc(-50% + ${E.y}px))` : "translate(-50%, -50%)",
-                transitionDelay: v ? `${D * 50}ms` : "0ms",
-                opacity: v ? 1 : 0
+              style: K,
+              onClick: () => A(b),
+              onMouseEnter: (L) => {
+                L.currentTarget.style.boxShadow = "0 4px 12px rgba(0, 0, 0, 0.2)";
               },
-              onClick: () => L(g),
-              children: !g.logo && /* @__PURE__ */ O("span", { className: _.logoPlaceholder, children: g.name[0] })
+              onMouseLeave: (L) => {
+                L.currentTarget.style.boxShadow = "0 2px 8px rgba(0, 0, 0, 0.15)";
+              },
+              children: !b.logo && /* @__PURE__ */ M("span", { style: G, children: b.name[0] })
             },
-            g.key
+            b.key
           );
         }),
-        /* @__PURE__ */ O(ge, { content: l, position: "top", disabled: A, children: /* @__PURE__ */ O(
+        /* @__PURE__ */ M(be, { content: c, position: "top", disabled: R, children: /* @__PURE__ */ M(
           "div",
           {
-            className: ie,
-            style: { width: i, height: i, ...s },
-            onPointerDown: a ? u.onPointerDown : void 0,
-            onClick: (g) => {
-              g.stopPropagation(), K();
+            style: le,
+            onPointerDown: a ? d.onPointerDown : void 0,
+            onClick: (b) => {
+              b.stopPropagation(), W();
             },
-            children: c || /* @__PURE__ */ O(ze, { className: _.mainIcon })
+            onMouseEnter: () => k(!0),
+            onMouseLeave: () => k(!1),
+            children: l || /* @__PURE__ */ M("span", { style: ue, children: /* @__PURE__ */ M(De, {}) })
           }
         ) })
       ]
     }
   );
-}, Ge = (e) => {
+}, Ve = (e) => {
   const { hideOnMobile: t = !0 } = e;
-  return t && He() ? null : /* @__PURE__ */ O(Ve, { ...e });
+  return t && Re() ? null : /* @__PURE__ */ M(Le, { ...e });
 };
 export {
-  Ge as MFloatingNav,
-  Ne as MRemoteSelect,
-  ke as MSelect
+  Ve as MFloatingNav,
+  Be as MRemoteSelect,
+  xe as MSelect
 };
