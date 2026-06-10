@@ -168,12 +168,22 @@ const MFloatingNavInner: React.FC<MFloatingNavProps> = (props) => {
         }
       }
     };
+    // 点击 iframe 时主窗口失焦，通过 blur 事件收起
+    const handleWindowBlur = () => {
+      setExpanded(false);
+      if (wasDockedRef.current) {
+        reDock();
+        wasDockedRef.current = false;
+      }
+    };
     const timer = setTimeout(() => {
       document.addEventListener('click', handleClickOutside);
     }, 0);
+    window.addEventListener('blur', handleWindowBlur);
     return () => {
       clearTimeout(timer);
       document.removeEventListener('click', handleClickOutside);
+      window.removeEventListener('blur', handleWindowBlur);
     };
   }, [expanded, reDock]);
 
