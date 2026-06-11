@@ -176,13 +176,51 @@ export const useDrag = (
     };
   }, [position, onDragStart, config]);
 
-  // 窗口 resize 监听
+  // 记录上一次视口尺寸，用于 resize 时计算锚定边距
+  const viewportSizeRef = useRef({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+
+  // 窗口 resize 监听：保持按钮与最近边的距离不变
   useEffect(() => {
     const handleResize = () => {
+      const prevWidth = viewportSizeRef.current.width;
+      const prevHeight = viewportSizeRef.current.height;
+      const newWidth = window.innerWidth;
+      const newHeight = window.innerHeight;
+
+      viewportSizeRef.current = { width: newWidth, height: newHeight };
+
       setPosition((prev) => {
-        const clamped = clampPosition(prev, config);
+        // 水平方向：判断靠近左边还是右边，保持对应边距
+        const distLeft = prev.x;
+        const distRight = prevWidth - prev.x - config.mainButtonSize;
+        let newX: number;
+        if (distLeft <= distRight) {
+          // 靠近左边，保持距左边距离不变
+          newX = distLeft;
+        } else {
+          // 靠近右边，保持距右边距离不变
+          newX = newWidth - distRight - config.mainButtonSize;
+        }
+
+        // 垂直方向：判断靠近上边还是下边，保持对应边距
+        const distTop = prev.y;
+        const distBottom = prevHeight - prev.y - config.mainButtonSize;
+        let newY: number;
+        if (distTop <= distBottom) {
+          // 靠近上边，保持距上边距离不变
+          newY = distTop;
+        } else {
+          // 靠近下边，保持距下边距离不变
+          newY = newHeight - distBottom - config.mainButtonSize;
+        }
+
+        const clamped = clampPosition({ x: newX, y: newY, docked: prev.docked }, config);
         const docked = prev.docked ? checkDocked(clamped.x, config) : null;
         const newPosition = { ...clamped, docked };
+
         if (
           newPosition.x !== prev.x ||
           newPosition.y !== prev.y ||
