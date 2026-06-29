@@ -9,10 +9,7 @@ import {
   Tooltip,
 } from '@arco-design/web-react';
 import { useMemoizedFn } from 'ahooks';
-import {
-  MEdiatableTableProps,
-  MEditableTableColProps,
-} from './interface';
+import { MEdiatableTableProps, MEditableTableColProps } from './interface';
 import { isEmpty, isNil, isNumber } from 'lodash';
 import EditableCell from './components/EditableCell';
 import EditableRow from './components/EditableRow';
@@ -24,6 +21,7 @@ import {
 import { SorterInfo } from '@arco-design/web-react/es/Table/interface';
 import { IconCloseCircle, IconInfoCircle } from '@arco-design/web-react/icon';
 import { defaultLocale } from './locale';
+import { renderStatisticData } from './_utils';
 
 /**
  * 默认列配置
@@ -53,15 +51,9 @@ const defaultSummaryRender = (value: any) => {
     return <span style={{ color: '#999' }}>--</span>;
   }
   if (isNumber(value)) {
-    return (
-      <Statistic
-        value={value}
-        precision={0}
-        groupSeparator
-        styleValue={{ fontSize: 13, fontWeight: 400 }}
-        styleDecimal={{ fontSize: 13 }}
-      />
-    );
+    return renderStatisticData({
+      value: value,
+    });
   }
   return value;
 };
@@ -86,7 +78,9 @@ const MEditableTable = ({
   const orderKey = sortFieldNames?.order || 'order';
   const ascValue = sortFieldNames?.ascValue || 'ASC';
   const descValue = sortFieldNames?.descValue || 'DESC';
-  const [sortParams, setSortParams] = useState<Record<string, string | undefined>>({
+  const [sortParams, setSortParams] = useState<
+    Record<string, string | undefined>
+  >({
     [orderByKey]: undefined,
     [orderKey]: undefined,
   });
@@ -103,7 +97,7 @@ const MEditableTable = ({
     return <EditableCell {...props} locale={locale} />;
   });
 
-   // 构建列的额外属性
+  // 构建列的额外属性
   const buildColumnExtra = useMemoizedFn((column: MEditableTableColProps) => {
     return {
       ...column,
@@ -142,17 +136,16 @@ const MEditableTable = ({
       };
     };
 
-    const resCols = columns
-      .map((column) => {
-        if (column.children) {
-          return {
-            ...column,
-            children: column.children.map((item) => innerBuild(item)),
-          };
-        } else {
-          return innerBuild(column);
-        }
-      });
+    const resCols = columns.map((column) => {
+      if (column.children) {
+        return {
+          ...column,
+          children: column.children.map((item) => innerBuild(item)),
+        };
+      } else {
+        return innerBuild(column);
+      }
+    });
 
     return resCols;
   }, [columns, sortParams]);
@@ -166,6 +159,9 @@ const MEditableTable = ({
         item.children.forEach((child, idx) => {
           res.push(
             <Table.Summary.Cell
+              style={{
+                textAlign: 'center',
+              }}
               key={`summary_${child.dataIndex}_${idx}`}
             >
               {child.summaryRender
@@ -177,15 +173,20 @@ const MEditableTable = ({
       } else {
         res.push(
           <Table.Summary.Cell
+            style={{
+              textAlign: 'center',
+            }}
             key={`summary_${item.dataIndex}_${index}`}
           >
-            {index === 0
-              ? t['meditableTable.summary']
-              : isNil(summaryData[item.dataIndex])
-                ? <span style={{ color: '#999' }}>--</span>
-                : item.summaryRender
-                  ? item.summaryRender(summaryData[item.dataIndex], summaryData)
-                  : defaultSummaryRender(summaryData[item.dataIndex])}
+            {index === 0 ? (
+              t['meditableTable.summary']
+            ) : isNil(summaryData[item.dataIndex]) ? (
+              <span style={{ color: '#999' }}>--</span>
+            ) : item.summaryRender ? (
+              item.summaryRender(summaryData[item.dataIndex], summaryData)
+            ) : (
+              defaultSummaryRender(summaryData[item.dataIndex])
+            )}
           </Table.Summary.Cell>,
         );
       }
@@ -213,7 +214,7 @@ const MEditableTable = ({
     );
   });
 
-    // 渲染行选择工具栏
+  // 渲染行选择工具栏
   const renderSelectionToolbar = useMemoizedFn(() => {
     // 始终调用 rowSelectionRender 以确保父组件状态同步
     const renderContent = rowSelectionRender(selectedRowKeys, selectedRows);

@@ -1,9 +1,11 @@
 import {
+  Progress,
   Space,
+  Statistic,
   Tag,
   Tooltip,
 } from '@arco-design/web-react';
-import { isEmpty } from 'lodash';
+import { isEmpty, isNil } from 'lodash';
 import { TextOneLine, TextTwoLine, TooltipNotes, TextLong } from './styles';
 
 /**
@@ -205,5 +207,103 @@ export const renderTagsData = ({
         })}
       </Space>
     );
+  }
+};
+
+
+/**
+ * @description: 渲染统计数据
+ * @param value 数据值
+ * @param type 数据类型 NUMBER：整数 | FLOAT：浮点数 | PERCENT：百分比 | PROGRESS_CIRCLE：环形进度条
+ * @param showColor 是否展示涨跌颜色（以 0 划分，正数红色，负数绿色）
+ * @param precision 自定义精度
+ */
+export const renderStatisticData = ({
+  value,
+  type = 'NUMBER',
+  showColor,
+  precision,
+}: {
+  value: number;
+  type?:
+    | 'NUMBER'
+    | 'PERCENT'
+    | 'FLOAT'
+    | 'PROGRESS_CIRCLE';
+  showColor?: boolean; // 是否展示涨跌颜色 以 0 划分
+  precision?: number; // 自定义精度
+}) => {
+  if (isNil(value)) {
+    return <span style={{ color: '#999' }}>--</span>;
+  } else {
+    let resultRender;
+    switch (type) {
+      case 'FLOAT':
+        resultRender = (
+          <Statistic
+            value={value}
+            precision={precision ?? 2}
+            groupSeparator
+            styleValue={{
+              fontSize: 13,
+              fontWeight: 400,
+              color:
+                showColor && value !== 0 && (value > 0 ? '#ee4d38' : '#0fbf60'),
+            }}
+            styleDecimal={{ fontSize: 13 }}
+          />
+        );
+        break;
+
+      case 'NUMBER':
+        resultRender = (
+          <Statistic
+            value={value}
+            precision={precision ?? 0}
+            groupSeparator
+            styleValue={{
+              fontSize: 13,
+              fontWeight: 400,
+              color:
+                showColor && value !== 0 && (value > 0 ? '#ee4d38' : '#0fbf60'),
+            }}
+            styleDecimal={{ fontSize: 13 }}
+          />
+        );
+        break;
+
+      case 'PERCENT':
+        resultRender = (
+          <Statistic
+            value={value * 100}
+            precision={precision ?? 2}
+            suffix="%"
+            groupSeparator
+            styleValue={{
+              fontSize: 13,
+              fontWeight: 400,
+              color:
+                showColor && value !== 0 && (value > 0 ? '#ee4d38' : '#0fbf60'),
+            }}
+            styleDecimal={{ fontSize: 13 }}
+          />
+        );
+        break;
+
+      case 'PROGRESS_CIRCLE':
+        resultRender = (
+          <Progress
+            type="circle"
+            percent={Number((value * 100).toFixed(0))}
+            size="small"
+            strokeWidth={4}
+            status={value < 1 ? 'warning' : 'success'}
+            formatText={(percent) => percent + '%'}
+            trailColor="#FFE4BA"
+            width={40}
+          />
+        );
+    }
+    return resultRender;
   }
 };
