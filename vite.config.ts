@@ -23,8 +23,10 @@ export default defineConfig({
         'react-dom',
         'react/jsx-runtime',
         '@arco-design/web-react',
+        '@arco-design/web-react/icon',
         'ahooks',
         'lodash',
+        'react-sortable-hoc',
       ],
       output: {
         globals: {

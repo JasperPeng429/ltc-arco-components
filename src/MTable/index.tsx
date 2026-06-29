@@ -9,15 +9,11 @@ import {
   Tooltip,
 } from '@arco-design/web-react';
 import { useMemoizedFn } from 'ahooks';
-import { MEdiatableTableProps, MEditableTableColProps } from './interface';
+import { MTableProps, MTableColProps } from './interface';
 import { isEmpty, isNil, isNumber } from 'lodash';
 import EditableCell from './components/EditableCell';
 import EditableRow from './components/EditableRow';
-import {
-  EditableTableGlobalStyle,
-  EDITABLE_TABLE_CLS,
-  TableRowSelection,
-} from './styles';
+import { MTableGlobalStyle, M_TABLE_CLS, TableRowSelection } from './styles';
 import { SorterInfo } from '@arco-design/web-react/es/Table/interface';
 import { IconCloseCircle, IconInfoCircle } from '@arco-design/web-react/icon';
 import { defaultLocale } from './locale';
@@ -58,7 +54,7 @@ const defaultSummaryRender = (value: any) => {
   return value;
 };
 
-const MEditableTable = ({
+const MTable = ({
   dataSource,
   summaryData,
   columns,
@@ -72,7 +68,7 @@ const MEditableTable = ({
   rowSelectionRender,
   getPopupContainer,
   ...rest
-}: MEdiatableTableProps) => {
+}: MTableProps) => {
   const t = { ...defaultLocale, ...locale };
   const orderByKey = sortFieldNames?.orderBy || 'orderBy';
   const orderKey = sortFieldNames?.order || 'order';
@@ -98,7 +94,7 @@ const MEditableTable = ({
   });
 
   // 构建列的额外属性
-  const buildColumnExtra = useMemoizedFn((column: MEditableTableColProps) => {
+  const buildColumnExtra = useMemoizedFn((column: MTableColProps) => {
     return {
       ...column,
       title: (
@@ -179,7 +175,7 @@ const MEditableTable = ({
             key={`summary_${item.dataIndex}_${index}`}
           >
             {index === 0 ? (
-              t['meditableTable.summary']
+              t['mTable.summary']
             ) : isNil(summaryData[item.dataIndex]) ? (
               <span style={{ color: '#999' }}>--</span>
             ) : item.summaryRender ? (
@@ -229,7 +225,7 @@ const MEditableTable = ({
           size={0}
         >
           <div style={{ padding: '0 10px', color: '#eee' }}>
-            {t['meditableTable.selectedItems'].replace(
+            {t['mTable.selectedItems'].replace(
               '{count}',
               String(selectedRowKeys.length),
             )}
@@ -243,7 +239,7 @@ const MEditableTable = ({
               setSelectedRows([]);
             }}
           >
-            {t['meditableTable.cancelSelection']}
+            {t['mTable.cancelSelection']}
           </Button>
           {renderContent}
         </Space>
@@ -253,7 +249,7 @@ const MEditableTable = ({
 
   return (
     <div>
-      <EditableTableGlobalStyle />
+      <MTableGlobalStyle />
       <Table
         border={{
           headerCell: true,
@@ -261,7 +257,7 @@ const MEditableTable = ({
         showSorterTooltip={false}
         {...rest}
         data={dataSource}
-        className={`${EDITABLE_TABLE_CLS}${rest.className ? ` ${rest.className}` : ''}`}
+        className={`${M_TABLE_CLS}${rest.className ? ` ${rest.className}` : ''}`}
         components={
           !isReadonly
             ? {
@@ -328,4 +324,11 @@ const MEditableTable = ({
   );
 };
 
-export default memo(MEditableTable);
+import MTableColumnsSet from './ColumnsSet';
+
+const MTableWithSub = memo(MTable) as ReturnType<typeof memo<typeof MTable>> & {
+  ColumnsSet: typeof MTableColumnsSet;
+};
+MTableWithSub.ColumnsSet = MTableColumnsSet;
+
+export default MTableWithSub;

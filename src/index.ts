@@ -7,18 +7,24 @@ export type { MRemoteSelectProps } from './MRemoteSelect/interface.d';
 export { default as MFloatingNav } from './MFloatingNav';
 export type { MFloatingNavProps, NavItem } from './MFloatingNav/interface.d';
 
-export { default as MEditableTable, defaultColumnsProps } from './MEditableTable';
+export {
+  default as MTable,
+  defaultColumnsProps,
+} from './MTable';
 export type {
-  MEdiatableTableProps,
-  MEditableTableColProps,
+  MTableProps,
+  MTableColProps,
   PageFieldNames,
   SortFieldNames,
-} from './MEditableTable/interface';
+} from './MTable/interface';
 export {
   removeHtmlWrap,
   renderAggregationTextData,
   renderLimitTextData,
   renderFullTextData,
   renderTagsData,
-} from './MEditableTable/_utils';
-export { defaultLocale as MEditableTableDefaultLocale } from './MEditableTable/locale';
+} from './MTable/_utils';
+export { defaultLocale as MTableDefaultLocale } from './MTable/locale';
+
+export { default as MTableColumnsSet } from './MTable/ColumnsSet';
+export type { MTableColumnsSetProps } from './MTable/ColumnsSet/interface';

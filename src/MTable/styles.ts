@@ -3,14 +3,14 @@ import styled, { createGlobalStyle } from 'styled-components';
 /**
  * 唯一 className 前缀，用于限定全局样式作用域
  */
-export const EDITABLE_TABLE_CLS = 'meditable-table';
+export const M_TABLE_CLS = 'm-table';
 
 /**
  * 全局样式注入：覆盖 Arco Table 内部样式
- * 通过 .${EDITABLE_TABLE_CLS} 前缀限定作用域
+ * 通过 .${M_TABLE_CLS} 前缀限定作用域
  */
-export const EditableTableGlobalStyle = createGlobalStyle`
-  .${EDITABLE_TABLE_CLS} {
+export const MTableGlobalStyle = createGlobalStyle`
+  .${M_TABLE_CLS} {
     .arco-table-td {
       padding: 10px 12px;
     }

@@ -57,7 +57,7 @@ const EditableCell = (props) => {
               ? {
                   required: true,
                   message: (
-                    <Tooltip content={t['meditableTable.editableCell.required']}>
+                    <Tooltip content={t['mTable.editableCell.required']}>
                       <IconInfoCircle style={requireInfoIconStyle} />
                     </Tooltip>
                   ),
@@ -87,7 +87,7 @@ const EditableCell = (props) => {
               cellValueChangeHandler();
             })
           ) : (
-            <Input placeholder={t['meditableTable.editableCell.placeholder']} />
+            <Input placeholder={t['mTable.editableCell.placeholder']} />
           )}
         </Form.Item>
       </>

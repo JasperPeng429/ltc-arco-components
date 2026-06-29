@@ -9,11 +9,11 @@ import {
 } from '@arco-design/web-react/es/Table/interface';
 import { ReactElement, ReactNode } from 'react';
 
-export interface MEditableTableColProps extends ColumnProps {
+export interface MTableColProps extends ColumnProps {
   // === 基础属性 === 
   titleTips?: ReactElement | string; // title tooltips提示
   sortOrder?: SorterInfo['direction']; //自定义列排序
-  children?: MEditableTableColProps[];
+  children?: MTableColProps[];
   // === 编辑相关属性 === 
   editable?: boolean; // 列是否可编辑  hideDefault?: boolean; // 是否默认隐藏
   editRules?: RulesProps[]; // 绑定该列编辑态FormItem的rules校验参数
@@ -28,11 +28,11 @@ export interface MEditableTableColProps extends ColumnProps {
   summaryRender?: (val: any, record: any) => ReactNode; // 总结栏渲染组件自定义
 }
 
-export interface MEdiatableTableProps extends TableProps {
+export interface MTableProps extends TableProps {
   dataSource: any[]; // 表格数据
   isReadonly: boolean; // 只读状态，优化性能
   summaryData?: any; // 汇总数据，传入将渲染汇总行
-  columns?: MEditableTableColProps[]; // 表格列
+  columns?: MTableColProps[]; // 表格列
   pagination?: PaginationProps; // 自定义翻页器
   pageFieldNames?: PageFieldNames; // 自定义分页参数key，默认 { page: 'page', limit: 'limit' }
   sortFieldNames?: SortFieldNames; // 自定义排序参数key，默认 { orderBy: 'orderBy', order: 'order' }
