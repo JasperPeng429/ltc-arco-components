@@ -2,7 +2,6 @@
  * MTableColumnsSet 默认国际化文案
  */
 export const defaultLocale = {
-  'columnsSet.serialNumber': '序号',
   'columnsSet.selectAll': '全选',
   'columnsSet.unselectAll': '取消全选',
   'columnsSet.fieldConfig': '字段配置',

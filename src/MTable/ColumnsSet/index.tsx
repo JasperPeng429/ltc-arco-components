@@ -41,8 +41,6 @@ const MTableColumnsSet = ({
   version = 1,
   columns,
   extraColumns,
-  showIndexColumn = true,
-  indexColumnProps,
   btnType = 'default',
   getPopupContainer,
   onChange,
@@ -60,24 +58,10 @@ const MTableColumnsSet = ({
     HandlingFlattenColumnsProps[]
   >([]);
 
-  // 默认序号列
-  const defaultKeyColumn: MTableColProps = {
-    title: t['columnsSet.serialNumber'],
-    dataIndex: 'key',
-    fixed: 'left',
-    align: 'center',
-    width: 68,
-    render(col) {
-      return <span style={{ fontWeight: 500 }}>{col}</span>;
-    },
-    ...indexColumnProps,
-  };
-
   // 原始打平列
   const originFlattenColumns = useMemo(() => {
-    const base = showIndexColumn ? [defaultKeyColumn, ...columns] : columns;
-    return flattenColumnsData(base);
-  }, [columns, showIndexColumn]);
+    return flattenColumnsData(columns);
+  }, [columns]);
 
   // 额外打平列
   const extraFlattenColumns = useMemo(() => {
