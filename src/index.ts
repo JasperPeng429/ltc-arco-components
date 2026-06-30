@@ -28,3 +28,6 @@ export { defaultLocale as MTableDefaultLocale } from './MTable/locale';
 
 export { default as MTableColumnsSet } from './MTable/ColumnsSet';
 export type { MTableColumnsSetProps } from './MTable/ColumnsSet/interface';
+
+export { default as MEditorCore } from './MEditorCore';
+export type { MEditorCoreProps, MEditorCoreLocale } from './MEditorCore/interface';

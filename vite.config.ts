@@ -27,6 +27,9 @@ export default defineConfig({
         'ahooks',
         'lodash',
         'react-sortable-hoc',
+        '@wangeditor/editor',
+        '@wangeditor/editor-for-react',
+        '@wangeditor/editor/dist/css/style.css',
       ],
       output: {
         globals: {
