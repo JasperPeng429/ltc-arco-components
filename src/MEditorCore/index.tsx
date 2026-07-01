@@ -1,4 +1,4 @@
-import { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { isEmpty } from 'lodash';
 import { Editor, Toolbar } from '@wangeditor/editor-for-react';
 import { IDomEditor, IEditorConfig, IToolbarConfig } from '@wangeditor/editor';
@@ -25,8 +25,6 @@ const MEditorCore = ({
   const [editor, setEditor] = useState<IDomEditor | null>(null);
   const [curValue, setCurValue] = useState<string>(value ?? '');
   const editorRef = useRef<IDomEditor | null>(null);
-  const valueRef = useRef(value);
-  valueRef.current = value;
 
   // 国际化：读取 localStorage，兼容 Arco Design 方案
   useEffect(() => {
@@ -68,12 +66,6 @@ const MEditorCore = ({
   const handleCreated = useCallback(
     (ed: IDomEditor) => {
       editorRef.current = ed;
-      // 立即设置初始值，避免编辑器创建时自动触发 onChange 将内容置为空
-      const initialVal = valueRef.current ?? '';
-      if (initialVal) {
-        ed.setHtml(initialVal);
-      }
-      setCurValue(initialVal);
       setEditor(ed);
       onCreated?.(ed);
     },
@@ -86,9 +78,6 @@ const MEditorCore = ({
     const isActive = ed.isFocused();
     const isEmptyInput = isEmpty(curValue) && html === '<p><br></p>';
 
-    // 编辑器尚未同步外部初始值时，跳过空内容变更回调
-    if (html === '<p><br></p>' && !isEmpty(value)) return;
-
     if (!isActive || !editable || curValue === html || isEmptyInput) return;
 
     // 自动转换 wangeditor 空值为空字符串
@@ -100,44 +89,50 @@ const MEditorCore = ({
   });
 
   // 默认工具栏配置
-  const defaultToolbarConfig: Partial<IToolbarConfig> = {
-    toolbarKeys: [
-      'headerSelect',
-      'blockquote',
-      '|',
-      'bold',
-      'italic',
-      'underline',
-      'through',
-      'color',
-      'bgColor',
-      'clearStyle',
-      '|',
-      'emotion',
-      {
-        key: 'group-image',
-        title: '图片',
-        iconSvg:
-          '<svg viewBox="0 0 1024 1024"><path d="M959.877 128l0.123 0.123v767.775l-0.123 0.122H64.102l-0.122-0.122V128.123l0.122-0.123h895.775zM960 64H64C28.795 64 0 92.795 0 128v768c0 35.205 28.795 64 64 64h896c35.205 0 64-28.795 64-64V128c0-35.205-28.795-64-64-64zM832 288.01c0 53.023-42.988 96.01-96.01 96.01s-96.01-42.987-96.01-96.01S682.967 192 735.99 192 832 234.988 832 288.01zM896 832H128V704l224.01-384 256 320h64l224.01-192z"></path></svg>',
-        menuKeys: ['insertImage', 'uploadImage'],
-      },
-      '|',
-      'undo',
-      'redo',
-    ],
-    ...toolbarConfig,
-  };
+  const defaultToolbarConfig = useMemo<Partial<IToolbarConfig>>(
+    () => ({
+      toolbarKeys: [
+        'headerSelect',
+        'blockquote',
+        '|',
+        'bold',
+        'italic',
+        'underline',
+        'through',
+        'color',
+        'bgColor',
+        'clearStyle',
+        '|',
+        'emotion',
+        {
+          key: 'group-image',
+          title: '图片',
+          iconSvg:
+            '<svg viewBox="0 0 1024 1024"><path d="M959.877 128l0.123 0.123v767.775l-0.123 0.122H64.102l-0.122-0.122V128.123l0.122-0.123h895.775zM960 64H64C28.795 64 0 92.795 0 128v768c0 35.205 28.795 64 64 64h896c35.205 0 64-28.795 64-64V128c0-35.205-28.795-64-64-64zM832 288.01c0 53.023-42.988 96.01-96.01 96.01s-96.01-42.987-96.01-96.01S682.967 192 735.99 192 832 234.988 832 288.01zM896 832H128V704l224.01-384 256 320h64l224.01-192z"></path></svg>',
+          menuKeys: ['insertImage', 'uploadImage'],
+        },
+        '|',
+        'undo',
+        'redo',
+      ],
+      ...toolbarConfig,
+    }),
+    [toolbarConfig],
+  );
 
   // 默认编辑器配置
-  const defaultEditorConfig: Partial<IEditorConfig> = {
-    placeholder: placeholder ?? '',
-    autoFocus: false,
-    maxLength,
-    hoverbarKeys: {
-      image: { menuKeys: [] },
-    },
-    ...editorConfig,
-  };
+  const defaultEditorConfig = useMemo<Partial<IEditorConfig>>(
+    () => ({
+      placeholder: placeholder ?? '',
+      autoFocus: false,
+      maxLength,
+      hoverbarKeys: {
+        image: { menuKeys: [] },
+      },
+      ...editorConfig,
+    }),
+    [placeholder, maxLength, editorConfig],
+  );
 
   return (
     <>
@@ -160,6 +155,7 @@ const MEditorCore = ({
           )}
           <Editor
             defaultConfig={defaultEditorConfig}
+            defaultHtml={value ?? ''}
             onCreated={handleCreated}
             onChange={handleOnChange}
           />
