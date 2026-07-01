@@ -3,7 +3,7 @@ import { isArray, isEmpty, isNil, isNumber, isString } from 'lodash';
 import { ReactNode, memo } from 'react';
 import dayjs from 'dayjs';
 import utc from 'dayjs/plugin/utc';
-import { buildShowNumber } from './_utils';
+import { buildShowNumber, isValidDateString } from './_utils';
 import { ReadOnlyWrapper } from './styles';
 import type { ReadOnlyProps } from './interface';
 
@@ -42,9 +42,12 @@ const ReadOnly = ({
       ) : isArray(data) ? (
         // 数组拼接
         data.map((i) => i).join(',')
-      ) : isString(data) && dayjs(data).isValid() ? (
-        // 日期格式化：有效日期字符串转 UTC 格式
-        dayjs(data).utc().format('YYYY-MM-DD HH:mm')
+      ) : isString(data) &&
+        data.includes('-') &&
+        isValidDateString(data) &&
+        dayjs(data).isValid() ? (
+        // 日期格式化：ISO 字符串转 UTC 格式
+        dayjs(data).utc().format('YYYY-MM-DD HH:mm:ss')
       ) : (
         // 其他类型：直接显示
         data
