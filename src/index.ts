@@ -31,3 +31,7 @@ export type { MTableColumnsSetProps } from './MTable/ColumnsSet/interface';
 
 export { default as MEditorCore } from './MEditorCore';
 export type { MEditorCoreProps, MEditorCoreLocale } from './MEditorCore/interface';
+
+export { default as MFormItem } from './MFormItem';
+export type { MFormItemProps } from './MFormItem/interface';
+
