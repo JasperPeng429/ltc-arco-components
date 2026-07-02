@@ -1,6 +1,6 @@
 {
   "name": "@mac-arco-components/core",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "基于 Arco Design 的通用组件库",
   "main": "./dist/index.cjs",
   "module": "./dist/index.mjs",
