@@ -1,0 +1,24 @@
+[book]
+title = "Mac-Arco-Components"
+description = "基于 Arco Design 的业务组件库文档"
+authors = ["Your Team"]
+language = "zh-CN"
+multilingual = false
+src = "."
+
+[output.html]
+default-theme = "light"
+preferred-dark-theme = "navy"
+git-repository-url = "https://git.tec-do.com/ltc/ltc-arco-components"
+edit-url-template = "https://git.tec-do.com/ltc/ltc-arco-components/-/edit/master/docs/{path}"
+site-url = "/ltc-arco-components/"
+
+[output.html.search]
+enable = true
+limit-results = 20
+use-boolean-and = true
+boost-title = 2
+boost-hierarchy = 2
+boost-paragraph = 1
+expand = true
+heading-split-level = 2
