@@ -1,21 +1,27 @@
-image: node:16
+image: node:14
 
 stages:
   - deploy
 
 pages:
   stage: deploy
+  before_script:
+    # 使用淘宝镜像加速
+    - npm config set registry https://registry.npmmirror.com
   script:
-    # 安装 honkit
-    - npm install -g honkit
+    # 安装 gitbook-cli (使用旧版本，更稳定)
+    - npm install -g gitbook-cli@2.3.2
 
     # 进入文档目录
     - cd docs
 
-    # 构建文档
-    - honkit build
+    # 安装 gitbook 插件
+    - gitbook install
 
-    # 移动构建结果到 public 目录（GitLab Pages 要求）
+    # 构建文档
+    - gitbook build
+
+    # 移动构建结果到 public 目录
     - mv _book ../public
 
   artifacts:
@@ -24,3 +30,6 @@ pages:
   only:
     - main
     - master
+  cache:
+    paths:
+      - node_modules/
