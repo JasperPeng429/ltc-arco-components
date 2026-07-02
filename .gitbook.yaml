@@ -1,0 +1,8 @@
+root: ./docs/
+
+structure:
+  readme: README.md
+  summary: SUMMARY.md
+
+redirects:
+  # 添加你需要的重定向规则

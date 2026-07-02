@@ -1,0 +1,26 @@
+image: node:16
+
+stages:
+  - deploy
+
+pages:
+  stage: deploy
+  script:
+    # 安装 honkit
+    - npm install -g honkit
+
+    # 进入文档目录
+    - cd docs
+
+    # 构建文档
+    - honkit build
+
+    # 移动构建结果到 public 目录（GitLab Pages 要求）
+    - mv _book ../public
+
+  artifacts:
+    paths:
+      - public
+  only:
+    - main
+    - master
