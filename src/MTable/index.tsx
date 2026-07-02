@@ -13,7 +13,12 @@ import { MTableProps, MTableColProps } from './interface';
 import { isEmpty, isNil, isNumber } from 'lodash';
 import EditableCell from './components/EditableCell';
 import EditableRow from './components/EditableRow';
-import { MTableGlobalStyle, M_TABLE_CLS, TableRowSelection } from './styles';
+import {
+  MTableGlobalStyle,
+  M_TABLE_CLS,
+  TableRowSelection,
+  TableRowSelectionText,
+} from './styles';
 import { SorterInfo } from '@arco-design/web-react/es/Table/interface';
 import { IconCloseCircle, IconInfoCircle } from '@arco-design/web-react/icon';
 import { defaultLocale } from './locale';
@@ -65,7 +70,8 @@ const MTable = ({
   locale,
   onSearch,
   onSave,
-  rowSelectionRender,
+  rowSelectActionRender,
+  showDefaultRowSelection = true,
   getPopupContainer,
   ...rest
 }: MTableProps) => {
@@ -189,7 +195,7 @@ const MTable = ({
     });
 
     // top固定需要将scrollY传入
-    return rowSelectionRender || rest?.rowSelection ? (
+    return rest?.rowSelection ? (
       <Table.Summary fixed="top">
         <Table.Summary.Row>
           {/* 有选择列需要添加占位，不然会错位 */}
@@ -210,26 +216,20 @@ const MTable = ({
     );
   });
 
-  // 渲染行选择工具栏
-  const renderSelectionToolbar = useMemoizedFn(() => {
-    // 始终调用 rowSelectionRender 以确保父组件状态同步
-    const renderContent = rowSelectionRender(selectedRowKeys, selectedRows);
-    // 只在有选中项时显示工具栏
-    if (isEmpty(selectedRowKeys)) {
-      return null;
-    }
+  const renderRowSelectionArea = useMemoizedFn(() => {
     return (
       <TableRowSelection>
-        <Space
-          split={<Divider type="vertical" style={{ margin: '0 6px' }} />}
-          size={0}
-        >
-          <div style={{ padding: '0 10px', color: '#eee' }}>
-            {t['mTable.selectedItems'].replace(
-              '{count}',
-              String(selectedRowKeys.length),
-            )}
-          </div>
+        <TableRowSelectionText>
+          {t['mTable.selectedItems'].replace(
+            '{count}',
+            String(selectedRowKeys.length),
+          )}
+        </TableRowSelectionText>
+
+        <Space>
+          {/* 行选择自定义动作按钮渲染 */}
+          {rowSelectActionRender &&
+            rowSelectActionRender(selectedRowKeys, selectedRows)}
           <Button
             type="text"
             icon={<IconCloseCircle />}
@@ -241,7 +241,6 @@ const MTable = ({
           >
             {t['mTable.cancelSelection']}
           </Button>
-          {renderContent}
         </Space>
       </TableRowSelection>
     );
@@ -250,6 +249,9 @@ const MTable = ({
   return (
     <div>
       <MTableGlobalStyle />
+      {showDefaultRowSelection &&
+        selectedRowKeys.length > 0 &&
+        renderRowSelectionArea()}
       <Table
         border={{
           headerCell: true,
@@ -305,21 +307,20 @@ const MTable = ({
             : false
         }
         rowSelection={
-          rest.rowSelection
-            ? rest.rowSelection // 可以完全受控rowSelection
-            : rowSelectionRender && {
-                columnWidth: 60,
-                selectedRowKeys,
-                onChange: (selectedRowKeys, selectedRows) => {
-                  setSelectedRowKeys(selectedRowKeys);
-                  setSelectedRows(selectedRows);
-                },
-              }
+          rest.rowSelection && {
+            columnWidth: 60,
+            selectedRowKeys,
+            ...rest.rowSelection, // 支持覆盖
+            onChange: (selectedRowKeys, selectedRows) => {
+              setSelectedRowKeys(selectedRowKeys);
+              setSelectedRows(selectedRows);
+              // onChange可以同步外部
+              const outChange = rest['rowSelection']['onChange'];
+              outChange?.(selectedRowKeys, selectedRows);
+            },
+          }
         }
       />
-
-      {/* 渲染行选择组件工具栏 */}
-      {rowSelectionRender && renderSelectionToolbar()}
     </div>
   );
 };

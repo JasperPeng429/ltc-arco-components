@@ -101,14 +101,18 @@ export const requireInfoIconStyle: React.CSSProperties = {
  * 行选择工具栏
  */
 export const TableRowSelection = styled.div`
-  position: fixed;
-  bottom: 3px;
-  left: 50%;
-  transform: translateX(-50%);
-  background-color: #0000008e;
-  border-radius: 6px;
-  z-index: 10;
-  padding: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #efefef;
+  padding: 10px 0;
+`;
+
+/**
+ * 行选择工具栏 - 文字区域
+ */
+export const TableRowSelectionText = styled.div`
+  padding: 0 10px;
 `;
 
 /**

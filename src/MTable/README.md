@@ -144,7 +144,11 @@ const columns = [
   dataSource={dataSource}
   columns={columns}
   isReadonly={true}
-  rowSelectionRender={(selectedRowKeys, selectedRows) => (
+  rowSelection={{
+    type: 'checkbox',
+    checkAll: true,
+  }}
+  rowSelectActionRender={(selectedRowKeys, selectedRows) => (
     <>
       <Button type="text" onClick={() => handleBatchDelete(selectedRowKeys)}>
         批量删除
@@ -157,7 +161,39 @@ const columns = [
 />
 ```
 
-选中行后，底部会弹出浮动工具栏，显示已选数量和自定义操作按钮。
+**使用说明：**
+- 传入 `rowSelection` 属性启用行选择功能（继承自 Arco Design TableProps）
+- 选中行后，表格上方会显示操作区域，展示已选数量和取消选择按钮
+- 通过 `rowSelectActionRender` 自定义操作按钮，接收 `selectedRowKeys` 和 `selectedRows` 参数
+- 组件内部自动管理选中状态，并设置默认的 `columnWidth: 60`
+- `rowSelection.onChange` 会同步触发外部传入的回调
+- 设置 `showDefaultRowSelection={false}` 可以隐藏默认的行选择区域，完全自定义展示方式
+
+**完全自定义行选择展示：**
+```tsx
+<MTable
+  dataSource={dataSource}
+  columns={columns}
+  isReadonly={true}
+  rowSelection={{
+    type: 'checkbox',
+    checkAll: true,
+    onChange: (selectedRowKeys, selectedRows) => {
+      // 在这里自定义处理选中状态
+      setMySelectedKeys(selectedRowKeys);
+    },
+  }}
+  showDefaultRowSelection={false} // 隐藏默认区域
+/>
+
+{/* 自定义展示选中状态的位置和样式 */}
+{mySelectedKeys.length > 0 && (
+  <div style={{ margin: '10px 0' }}>
+    <Tag>已选择 {mySelectedKeys.length} 项</Tag>
+    <Button onClick={() => handleCustomAction()}>自定义操作</Button>
+  </div>
+)}
+```
 
 ## 列配置面板（ColumnsSet）
 
@@ -276,7 +312,9 @@ const columns = [
 | locale | `Record<string, string>` | 否 | — | 国际化覆盖 |
 | onSearch | `({ pageParams, sortParams }) => void` | 否 | — | 翻页/排序回调 |
 | onSave | `({ row, values }) => void` | 否 | — | 单元格编辑保存回调 |
-| rowSelectionRender | `(keys, rows) => ReactNode` | 否 | — | 行选择工具栏渲染 |
+| rowSelection | `TableRowSelection` | 否 | — | 行选择配置（继承自 Arco TableProps），组件内部会自动管理 selectedRowKeys |
+| rowSelectActionRender | `(keys, rows) => ReactNode` | 否 | — | 行选择自定义操作按钮渲染，配合 rowSelection 使用 |
+| showDefaultRowSelection | `boolean` | 否 | `true` | 是否显示默认的行选择区域（已选数量、取消按钮），设为 false 可完全自定义 |
 | getPopupContainer | `() => HTMLElement` | 否 | — | 弹出层挂载容器 |
 
 ### MTableColProps

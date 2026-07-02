@@ -580,7 +580,11 @@ const summaryData = {
   dataSource={dataSource}
   columns={columns}
   isReadonly={true}
-  rowSelectionRender={(selectedRowKeys, selectedRows) => (
+  rowSelection={{
+    type: 'checkbox',
+    checkAll: true,
+  }}
+  rowSelectActionRender={(selectedRowKeys, selectedRows) => (
     <>
       <Button type="text" onClick={() => handleBatchDelete(selectedRowKeys)}>
         批量删除
@@ -591,6 +595,31 @@ const summaryData = {
     </>
   )}
 />
+```
+
+完全自定义行选择展示：
+```tsx
+<MTable
+  dataSource={dataSource}
+  columns={columns}
+  isReadonly={true}
+  rowSelection={{
+    type: 'checkbox',
+    onChange: (keys, rows) => {
+      setSelectedKeys(keys);
+      setSelectedRows(rows);
+    },
+  }}
+  showDefaultRowSelection={false} // 隐藏默认区域
+/>
+
+{/* 自定义位置展示选中状态 */}
+{selectedKeys.length > 0 && (
+  <YourCustomSelectionBar
+    count={selectedKeys.length}
+    onClear={() => setSelectedKeys([])}
+  />
+)}
 ```
 
 #### 列配置面板
@@ -782,18 +811,21 @@ const summaryData = {
 />;
 ```
 
-##### 4. rowSelectionRender - 自定义行选择工具栏
+##### 4. rowSelectActionRender - 自定义行选择工具栏
 
-选中行后显示的操作按钮：
+选中行后在表格上方显示的操作按钮：
 
 ```tsx
 <MTable
   dataSource={dataSource}
   columns={columns}
   isReadonly={true}
-  rowSelectionRender={(selectedRowKeys, selectedRows) => (
+  rowSelection={{
+    type: 'checkbox',
+    checkAll: true,
+  }}
+  rowSelectActionRender={(selectedRowKeys, selectedRows) => (
     <Space>
-      <span>已选 {selectedRowKeys.length} 项</span>
       <Button
         type="text"
         onClick={() => {
@@ -1162,7 +1194,9 @@ const columns = [
 | locale             | `Record<string, string>`    | -                                        | 国际化配置               |
 | onSearch           | `(params) => void`          | -                                        | 翻页/排序事件            |
 | onSave             | `(row: any) => void`        | -                                        | 行保存事件               |
-| rowSelectionRender | `(keys, rows) => ReactNode` | -                                        | 自定义行选择工具栏       |
+| rowSelection       | `TableRowSelection`         | -                                        | 行选择配置（继承自 Arco TableProps） |
+| rowSelectActionRender | `(keys, rows) => ReactNode` | -                                     | 自定义行选择操作按钮，配合 rowSelection 使用 |
+| showDefaultRowSelection | `boolean`              | `true`                                   | 是否显示默认行选择区域   |
 | getPopupContainer  | `() => HTMLElement`         | -                                        | 弹窗挂载容器             |
 | ...rest            | -                           | -                                        | 继承 Arco Table 所有属性 |
 
