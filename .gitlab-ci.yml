@@ -1,22 +1,61 @@
-image: rust:latest
-
 stages:
   - deploy
 
 pages:
   stage: deploy
   script:
-    # 安装 mdBook
-    - cargo install mdbook --version 0.4.36
+    # 直接复制 docs 目录，不需要任何构建
+    - cp -r docs public
 
-    # 进入文档目录
-    - cd docs
+    # 创建 docsify 的 index.html
+    - |
+      cat > public/index.html << 'EOF'
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="UTF-8">
+        <title>Mac-Arco-Components</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0">
+        <link rel="stylesheet" href="//cdn.jsdelivr.net/npm/docsify@4/lib/themes/vue.css">
+        <style>
+          :root {
+            --theme-color: #165dff;
+          }
+        </style>
+      </head>
+      <body>
+        <div id="app">加载中...</div>
+        <script>
+          window.$docsify = {
+            name: 'Mac-Arco-Components',
+            repo: 'https://git.tec-do.com/ltc/ltc-arco-components',
+            loadSidebar: '_sidebar.md',
+            subMaxLevel: 3,
+            auto2top: true,
+            search: {
+              paths: 'auto',
+              placeholder: '搜索',
+              noData: '没有结果',
+              depth: 3
+            },
+            pagination: {
+              previousText: '上一页',
+              nextText: '下一页',
+            }
+          }
+        </script>
+        <script src="//cdn.jsdelivr.net/npm/docsify@4"></script>
+        <script src="//cdn.jsdelivr.net/npm/docsify/lib/plugins/search.min.js"></script>
+        <script src="//cdn.jsdelivr.net/npm/docsify-pagination/dist/docsify-pagination.min.js"></script>
+        <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-bash.min.js"></script>
+        <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-typescript.min.js"></script>
+        <script src="//cdn.jsdelivr.net/npm/prismjs@1/components/prism-tsx.min.js"></script>
+      </body>
+      </html>
+      EOF
 
-    # 构建文档
-    - mdbook build
-
-    # 移动构建结果到 public 目录
-    - mv book ../public
+    # 将 SUMMARY.md 转换为 docsify 的 _sidebar.md
+    - mv public/SUMMARY.md public/_sidebar.md
 
   artifacts:
     paths:
@@ -24,6 +63,3 @@ pages:
   only:
     - main
     - master
-  cache:
-    paths:
-      - /usr/local/cargo
